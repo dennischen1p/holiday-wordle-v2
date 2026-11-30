@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Holiday Wordle</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="site-header">
+        <img
+          src="https://1password.com/logo-images/1password-logo-desktop-dark@2x.png"
+          width="100"
+          alt="1Password"
+        />
+        <button id="logout" class="text-button hidden" type="button">Sign out</button>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">Holiday Wordle</p>
+        <h1>Guess the festive word</h1>
+        <p class="lead">
+          Solve the five-letter holiday word in six attempts. Each person gets one game, and every guess is recorded.
+        </p>
+      </section>
+
+      <section id="signin-panel" class="card signin hidden" aria-labelledby="signin-title">
+        <h2 id="signin-title">Sign in to play</h2>
+        <p>Use your company Google account so your result can be recorded.</p>
+        <div id="google-button"></div>
+        <p id="signin-error" class="error" role="alert"></p>
+      </section>
+
+      <div id="game-layout" class="layout hidden">
+        <section class="card game" aria-labelledby="game-title">
+          <div class="game-header">
+            <h2 id="game-title">Your game</h2>
+            <span id="attempts" class="pill">Attempts: 0 of 6</span>
+          </div>
+          <div id="board" class="board" aria-label="Wordle board"></div>
+          <p id="message" class="message" aria-live="polite">Loading your game...</p>
+          <div id="keyboard" class="keyboard" aria-label="Letter keyboard"></div>
+          <div class="legend" aria-label="Tile legend">
+            <span><i class="legend-tile correct"></i>Correct place</span>
+            <span><i class="legend-tile present"></i>Wrong place</span>
+            <span><i class="legend-tile absent"></i>Not in word</span>
+          </div>
+        </section>
+
+        <aside class="card leaderboard" aria-labelledby="leaderboard-title">
+          <p class="eyebrow">Leaderboard</p>
+          <h2 id="leaderboard-title">Fewest attempts</h2>
+          <p id="leaderboard-stats" class="small-text">Loading...</p>
+          <ol id="leaderboard-list" class="leaderboard-list"></ol>
+          <p class="small-text">Ties are ranked by earliest completion time.</p>
+        </aside>
+      </div>
+
+      <section id="admin-panel" class="card admin hidden" aria-labelledby="admin-title">
+        <div class="admin-header">
+          <div>
+            <p class="eyebrow">Organizer view</p>
+            <h2 id="admin-title">All results</h2>
+          </div>
+          <a class="primary-button link-button" href="/api/admin/results.csv">Download CSV</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Attempts</th>
+                <th>Bonusly</th>
+              </tr>
+            </thead>
+            <tbody id="admin-results"></tbody>
+          </table>
+        </div>
+        <div class="reset-row">
+          <label for="reset-email">Reset one player for testing</label>
+          <div>
+            <input id="reset-email" type="email" placeholder="name@agilebits.com" />
+            <button id="reset-button" class="secondary-button" type="button">Reset player</button>
+          </div>
+          <p id="reset-message" class="small-text" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="celebration" class="celebration hidden" role="dialog" aria-modal="true" aria-labelledby="celebration-title">
+      <div id="snow" class="snow" aria-hidden="true"></div>
+      <div class="celebration-card">
+        <svg class="tree" viewBox="0 0 128 128" role="img" aria-label="Decorated holiday tree">
+          <path d="M64 13 35 53h18L28 91h24v22h24V91h24L75 53h18L64 13Z" fill="#145FE4" />
+          <rect x="56" y="105" width="16" height="14" rx="2" fill="#0F4CB8" />
+          <circle class="light" cx="51" cy="60" r="4" fill="#EE593A" />
+          <circle class="light delay-1" cx="74" cy="73" r="4" fill="#94C2FF" />
+          <circle class="light delay-2" cx="56" cy="88" r="4" fill="#EE593A" />
+          <circle class="light delay-3" cx="78" cy="96" r="4" fill="#94C2FF" />
+          <path d="m64 3 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1 3-7Z" fill="#EE593A" />
+        </svg>
+        <p class="eyebrow">Word solved</p>
+        <h2 id="celebration-title">Nice work!</h2>
+        <p id="celebration-text">Your result has been recorded.</p>
+        <button id="close-celebration" class="primary-button" type="button">Continue</button>
+      </div>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
